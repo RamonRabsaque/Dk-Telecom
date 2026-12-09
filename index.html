@@ -19,7 +19,7 @@
 
     <style>
         /* ===== Header full-width: logo | título | infos ===== */
-        .app-layout > .header {
+        .app-layout>.header {
             min-height: 72px;
             padding: 10px 24px !important;
             display: grid;
@@ -190,18 +190,21 @@
         }
 
         @media (max-width: 900px) {
-            .app-layout > .header {
+            .app-layout>.header {
                 grid-template-columns: auto 1fr;
                 gap: 8px;
             }
+
             .header-center {
                 order: 0;
                 justify-content: flex-start;
             }
+
             .header-right {
                 grid-column: 1 / -1;
                 justify-content: center;
             }
+
             .header-logo {
                 height: 36px;
             }
@@ -212,9 +215,11 @@
                 font-size: 16px;
                 white-space: normal;
             }
+
             .user-meta strong {
                 max-width: 100px;
             }
+
             .header-logo {
                 height: 32px;
             }
@@ -224,11 +229,11 @@
 </head>
 
 <body>
-    <!-- Banner Novembro Azul -->
-    <div class="novembro-azul-banner" id="novembroAzulBanner">
-        <span class="azul-ribbon">💙</span>
-        <span>Novembro Azul — Cuide-se. Faça o exame. Previna-se.</span>
-        <button type="button" class="azul-banner-close" id="btnFecharAzulBanner" title="Fechar">✕</button>
+    <!-- Banner Natal -->
+    <div class="natal-banner" id="novembroAzulBanner">
+        <span class="natal-ribbon">🎄</span>
+        <span>Feliz Natal — Que esta data renove suas esperanças e traga muita paz! 🎅</span>
+        <button type="button" class="natal-banner-close" id="btnFecharAzulBanner" title="Fechar">✕</button>
     </div>
 
 
@@ -236,27 +241,27 @@
     TELA DE LOGIN
     ============================================================ -->
     <div class="login-container" id="loginContainer">
-        <!-- Efeitos Novembro Azul no fundo do login -->
-        <div class="login-azul-fx" aria-hidden="true">
-            <span class="azul-float r1">💙</span>
-            <span class="azul-float r2">🔵</span>
-            <span class="azul-float r3">💙</span>
-            <span class="azul-float r4">♂️</span>
-            <span class="azul-float r5">💙</span>
-            <span class="azul-float r6">🔵</span>
-            <span class="azul-petala p1"></span>
-            <span class="azul-petala p2"></span>
-            <span class="azul-petala p3"></span>
-            <span class="azul-petala p4"></span>
-            <span class="azul-petala p5"></span>
-            <span class="azul-petala p6"></span>
-            <span class="azul-petala p7"></span>
-            <span class="azul-petala p8"></span>
+        <!-- Efeitos Natal no fundo do login -->
+        <div class="login-natal-fx" aria-hidden="true">
+            <span class="natal-float r1">🎄</span>
+            <span class="natal-float r2">🎅</span>
+            <span class="natal-float r3">⭐</span>
+            <span class="natal-float r4">🎁</span>
+            <span class="natal-float r5">❄️</span>
+            <span class="natal-float r6">🔔</span>
+            <span class="natal-floco p1"></span>
+            <span class="natal-floco p2"></span>
+            <span class="natal-floco p3"></span>
+            <span class="natal-floco p4"></span>
+            <span class="natal-floco p5"></span>
+            <span class="natal-floco p6"></span>
+            <span class="natal-floco p7"></span>
+            <span class="natal-floco p8"></span>
         </div>
         <div class="login-box">
-            <div class="login-azul-badge">💙 Novembro Azul</div>
+            <div class="login-natal-badge">🎄 Feliz Natal</div>
             <div class="logo">
-                <img src="assets/logo-planilha-1.png" alt="DK Telecom">
+                <img src="assets/logo-planilha.png" alt="DK Telecom">
             </div>
             <h2>DK Telecom</h2>
             <p class="subtitle">Acesse sua conta para continuar</p>
@@ -290,6 +295,22 @@
     APLICATIVO PRINCIPAL
     ============================================================ -->
     <div class="app-layout" id="appLayout" style="display:none;">
+        <!-- ===== EFEITOS DE NATAL NO TOPO ===== -->
+        <div class="natal-topo-fx" aria-hidden="true">
+            <span class="natal-topo-luz l1"></span>
+            <span class="natal-topo-luz l2"></span>
+            <span class="natal-topo-luz l3"></span>
+            <span class="natal-topo-luz l4"></span>
+            <span class="natal-topo-luz l5"></span>
+            <span class="natal-topo-floco f1">❄️</span>
+            <span class="natal-topo-floco f2">❄️</span>
+            <span class="natal-topo-floco f3">❄️</span>
+            <span class="natal-topo-floco f4">❄️</span>
+            <span class="natal-topo-floco f5">❄️</span>
+            <span class="natal-topo-estrela e1">⭐</span>
+            <span class="natal-topo-estrela e2">⭐</span>
+            <span class="natal-topo-estrela e3">⭐</span>
+        </div>
 
         <!-- ===== CABEÇALHO FULL WIDTH ===== -->
         <div class="header">
@@ -298,13 +319,17 @@
             </div>
 
             <div class="header-center">
-                <div class="header-title" id="headerCidade">Caixa Diário</div>
+                <div class="header-title" id="headerCidade">
+                    <span class="natal-title-deco">🎄</span>
+                    <span class="natal-title-text">Caixa Diário</span>
+                    <span class="natal-title-deco">🎅</span>
+                </div>
             </div>
 
             <div class="header-right">
                 <div class="info-pill">
                     <span class="info-pill-icon">
-                       <img src="assets/Cash.png" alt="icon-cash">
+                        <img src="assets/Cash.png" alt="icon-cash">
                     </span>
                     <div class="info-pill-text">
                         <span class="info-pill-label">DATA DE HOJE</span>
@@ -331,131 +356,133 @@
 
         <!-- ===== CORPO: SIDEBAR + CONTEÚDO ===== -->
         <div class="app-body">
-        <!-- ===== SIDEBAR ===== -->
-        <div class="sidebar" id="sidebar">
-            <!-- sidebar cidade oculto para JS -->
-            <span id="sidebarCidade" style="display:none"></span>
+            <!-- ===== SIDEBAR ===== -->
+            <div class="sidebar" id="sidebar">
+                <!-- sidebar cidade oculto para JS -->
+                <span id="sidebarCidade" style="display:none"></span>
 
-            <div class="group-label">PRINCIPAL</div>
-            <button class="btn-sidebar primary" id="btnAbrirPanel" title="Adicionar novo registro (Ctrl+N)">
-                <span class="icon">➕</span>
-                <span class="label">Adicionar</span>
-                <span class="shortcut">Ctrl+N</span>
-            </button>
-            <button class="btn-sidebar" id="btnRecibo" title="Criar novo recibo (Ctrl+R)">
-                <span class="icon">📄</span>
-                <span class="label">Novo Recibo</span>
-                <span class="shortcut">Ctrl+R</span>
-            </button>
-            <button class="btn-sidebar" id="btnHistorico" title="Ver histórico de recibos">
-                <span class="icon">📋</span>
-                <span class="label">Histórico</span>
-                <span class="badge" id="badgeRecibos">0</span>
-            </button>
-            <button class="btn-sidebar" id="btnClientesBuique" title="Clientes salvos de Buíque" style="display:none;">
-                <span class="icon">👥</span>
-                <span class="label">Clientes</span>
-                <span class="badge" id="badgeClientesBuique">0</span>
-            </button>
+                <div class="group-label">PRINCIPAL</div>
+                <button class="btn-sidebar primary" id="btnAbrirPanel" title="Adicionar novo registro (Ctrl+N)">
+                    <span class="icon">➕</span>
+                    <span class="label">Adicionar</span>
+                    <span class="shortcut">Ctrl+N</span>
+                </button>
+                <button class="btn-sidebar" id="btnRecibo" title="Criar novo recibo (Ctrl+R)">
+                    <span class="icon">📄</span>
+                    <span class="label">Novo Recibo</span>
+                    <span class="shortcut">Ctrl+R</span>
+                </button>
+                <button class="btn-sidebar" id="btnHistorico" title="Ver histórico de recibos">
+                    <span class="icon">📋</span>
+                    <span class="label">Histórico</span>
+                    <span class="badge" id="badgeRecibos">0</span>
+                </button>
+                <button class="btn-sidebar" id="btnClientesBuique" title="Clientes salvos de Buíque"
+                    style="display:none;">
+                    <span class="icon">👥</span>
+                    <span class="label">Clientes</span>
+                    <span class="badge" id="badgeClientesBuique">0</span>
+                </button>
 
-            <div class="divider"></div>
+                <div class="divider"></div>
 
-            <div class="group-label">EXPORTAR</div>
-            <button class="btn-sidebar" id="btnVisualizar" title="Visualizar dados da planilha">
-                <span class="icon">👁️</span>
-                <span class="label">Visualizar</span>
-            </button>
-            <button class="btn-sidebar" id="btnWord" title="Exportar para Excel (Ctrl+E)">
-                <span class="icon">📊</span>
-                <span class="label">Exportar Excel</span>
-                <span class="shortcut">Ctrl+E</span>
-            </button>
-            <button class="btn-sidebar" id="btnExportarPDF" title="Exportar para PDF (Ctrl+P)">
-                <span class="icon">📄</span>
-                <span class="label">Exportar PDF</span>
-                <span class="shortcut">Ctrl+P</span>
-            </button>
-            <button class="btn-sidebar" id="btnEnviarEmail" title="Enviar por e-mail">
-                <span class="icon">📧</span>
-                <span class="label">Enviar E-mail</span>
-            </button>
+                <div class="group-label">EXPORTAR</div>
+                <button class="btn-sidebar" id="btnVisualizar" title="Visualizar dados da planilha">
+                    <span class="icon">👁️</span>
+                    <span class="label">Visualizar</span>
+                </button>
+                <button class="btn-sidebar" id="btnWord" title="Exportar para Excel (Ctrl+E)">
+                    <span class="icon">📊</span>
+                    <span class="label">Exportar Excel</span>
+                    <span class="shortcut">Ctrl+E</span>
+                </button>
+                <button class="btn-sidebar" id="btnExportarPDF" title="Exportar para PDF (Ctrl+P)">
+                    <span class="icon">📄</span>
+                    <span class="label">Exportar PDF</span>
+                    <span class="shortcut">Ctrl+P</span>
+                </button>
+                <button class="btn-sidebar" id="btnEnviarEmail" title="Enviar por e-mail">
+                    <span class="icon">📧</span>
+                    <span class="label">Enviar E-mail</span>
+                </button>
 
-            <div class="divider"></div>
+                <div class="divider"></div>
 
-            <button class="btn-sidebar" id="btnBackup" title="Gerenciar backups (Ctrl+B)">
-                <span class="icon">💾</span>
-                <span class="label">Backup</span>
-                <span class="shortcut">Ctrl+B</span>
-            </button>
+                <button class="btn-sidebar" id="btnBackup" title="Gerenciar backups (Ctrl+B)">
+                    <span class="icon">💾</span>
+                    <span class="label">Backup</span>
+                    <span class="shortcut">Ctrl+B</span>
+                </button>
 
-            <button class="btn-sidebar admin" id="btnAdmin" title="Painel de Administrador (Ctrl+A)"
-                style="display:none;">
-                <span class="icon">🛡️</span>
-                <span class="label">Administrador</span>
-                <span class="shortcut">Ctrl+A</span>
-            </button>
+                <button class="btn-sidebar admin" id="btnAdmin" title="Painel de Administrador (Ctrl+A)"
+                    style="display:none;">
+                    <span class="icon">🛡️</span>
+                    <span class="label">Administrador</span>
+                    <span class="shortcut">Ctrl+A</span>
+                </button>
 
-            <button class="btn-sidebar danger" id="btnLimparTudo" title="Limpar todos os dados">
-                <span class="icon">🗑️</span>
-                <span class="label">Limpar Dados</span>
-            </button>
+                <button class="btn-sidebar danger" id="btnLimparTudo" title="Limpar todos os dados">
+                    <span class="icon">🗑️</span>
+                    <span class="label">Limpar Dados</span>
+                </button>
 
-            <button class="btn-sidebar logout" id="btnLogout">
-                <span class="icon">🚪</span>
-                <span class="label">Sair</span>
-                <span class="shortcut">Ctrl+L</span>
-            </button>
+                <button class="btn-sidebar logout" id="btnLogout">
+                    <span class="icon">🚪</span>
+                    <span class="label">Sair</span>
+                    <span class="shortcut">Ctrl+L</span>
+                </button>
 
-            <button class="btn-sidebar toggle-theme" id="btnToggleTheme" title="Alternar tema (claro/escuro)">
-                <span class="icon">🌙</span>
-                <span class="label" id="themeLabel">Tema Escuro</span>
-            </button>
-        </div>
+                <button class="btn-sidebar toggle-theme" id="btnToggleTheme" title="Alternar tema (claro/escuro)">
+                    <span class="icon">🌙</span>
+                    <span class="label" id="themeLabel">Tema Escuro</span>
+                </button>
+            </div>
 
 
             <div class="app-content">
-<!-- ===== CARDS DE RESUMO ===== -->
-            <div class="cards-resumo" id="cardsResumo">
-                <div class="card-resumo">
-                    <div class="card-label">📊 Total Entradas/Saídas</div>
-                    <div class="card-value resultado" id="cardResultado">R$ 0,00</div>
+                <!-- ===== CARDS DE RESUMO ===== -->
+                <div class="cards-resumo" id="cardsResumo">
+                    <div class="card-resumo">
+                        <div class="card-label">📊 Total Entradas/Saídas</div>
+                        <div class="card-value resultado" id="cardResultado">R$ 0,00</div>
+                    </div>
+                    <div class="card-resumo">
+                        <div class="card-label">💵 Saldo em Dinheiro</div>
+                        <div class="card-value saldo" id="cardSaldoDinheiro">R$ 0,00</div>
+                    </div>
+                    <div class="card-resumo">
+                        <div class="card-label">📱 Saldo PIX/Cartão</div>
+                        <div class="card-value cofre" id="cardSaldoPix">R$ 0,00</div>
+                    </div>
+                    <div class="card-resumo">
+                        <div class="card-label">📉 Despesas</div>
+                        <div class="card-value atual" id="cardDespesas">R$ 0,00</div>
+                    </div>
                 </div>
-                <div class="card-resumo">
-                    <div class="card-label">💵 Saldo em Dinheiro</div>
-                    <div class="card-value saldo" id="cardSaldoDinheiro">R$ 0,00</div>
-                </div>
-                <div class="card-resumo">
-                    <div class="card-label">📱 Saldo PIX/Cartão</div>
-                    <div class="card-value cofre" id="cardSaldoPix">R$ 0,00</div>
-                </div>
-                <div class="card-resumo">
-                    <div class="card-label">📉 Despesas</div>
-                    <div class="card-value atual" id="cardDespesas">R$ 0,00</div>
-                </div>
-            </div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Vencimento</th>
-                            <th style="font-weight:700;">Cliente</th>
-                            <th class="sortable" data-sort="mensalidade">Mensalidade <span class="sort-icon">↕</span>
-                            </th>
-                            <th>Instalador</th>
-                            <th>Instalação</th>
-                            <th>Despesas</th>
-                            <th>Valor Despesa</th>
-                            <th>Dinheiro</th>
-                            <th>PIX/Cartão</th>
-                            <th>Usuário</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbody"></tbody>
-                </table>
-            </div><!-- /.table-wrapper -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Vencimento</th>
+                                <th style="font-weight:700;">Cliente</th>
+                                <th class="sortable" data-sort="mensalidade">Mensalidade <span
+                                        class="sort-icon">↕</span>
+                                </th>
+                                <th>Instalador</th>
+                                <th>Instalação</th>
+                                <th>Despesas</th>
+                                <th>Valor Despesa</th>
+                                <th>Dinheiro</th>
+                                <th>PIX/Cartão</th>
+                                <th>Usuário</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div><!-- /.table-wrapper -->
             </div><!-- /.app-content -->
         </div><!-- /.app-body -->
     </div><!-- /.app-layout -->
@@ -521,7 +548,8 @@
                     <div class="linha-recibo-fina linha-nome-cliente">
                         <label>Nome:</label>
                         <div class="autocomplete-wrap">
-                            <input type="text" id="reciboNome" class="input-fino input-nome-cliente" placeholder="Nome do cliente" autocomplete="off">
+                            <input type="text" id="reciboNome" class="input-fino input-nome-cliente"
+                                placeholder="Nome do cliente" autocomplete="off">
                             <div id="sugestoesClientes" class="autocomplete-dropdown" style="display:none;"></div>
                         </div>
                     </div>
@@ -630,8 +658,10 @@
         </div>
         <div class="panel-content">
             <div class="clientes-busca-bar">
-                <input type="text" id="buscaClienteBuique" class="input-busca-cliente" placeholder="🔍 Buscar por nome, login ou ID...">
-                <button class="btn-recibo btn-salvar-recibo" id="btnExportarClientesBuique" style="padding:6px 14px;font-size:11px;">📊 Exportar</button>
+                <input type="text" id="buscaClienteBuique" class="input-busca-cliente"
+                    placeholder="🔍 Buscar por nome, login ou ID...">
+                <button class="btn-recibo btn-salvar-recibo" id="btnExportarClientesBuique"
+                    style="padding:6px 14px;font-size:11px;">📊 Exportar</button>
             </div>
             <div id="totalClientesBuique" class="soma-total-recibos">Total de clientes: <span>0</span></div>
             <div id="listaClientesBuique" class="lista-clientes-buique"></div>
@@ -688,7 +718,8 @@
                 </div>
                 <div class="botoes-recibo" style="margin-top:0;">
                     <button class="btn-recibo" id="btnAbrirMapaCliente" type="button">🗺️ Abrir no Mapa</button>
-                    <button class="btn-recibo btn-salvar-recibo" id="btnSalvarDetalheCliente" type="button">💾 Salvar Ficha</button>
+                    <button class="btn-recibo btn-salvar-recibo" id="btnSalvarDetalheCliente" type="button">💾 Salvar
+                        Ficha</button>
                     <button class="btn-recibo" id="btnUsarClienteDaFicha" type="button">📄 Usar no Recibo</button>
                 </div>
             </div>
@@ -699,10 +730,12 @@
                     <h4>🏠 Fotos da casa</h4>
                     <label class="btn-foto-upload btn-foto-galeria">
                         ➕ Adicionar fotos
-                        <input type="file" id="clienteFotosGaleriaInput" accept="image/*" multiple style="display:none;">
+                        <input type="file" id="clienteFotosGaleriaInput" accept="image/*" multiple
+                            style="display:none;">
                     </label>
                 </div>
-                <p class="cliente-fotos-hint">Adicione várias fotos da residência (fachada, poste, portão, etc.). Máx. 800 KB cada.</p>
+                <p class="cliente-fotos-hint">Adicione várias fotos da residência (fachada, poste, portão, etc.). Máx.
+                    800 KB cada.</p>
                 <div id="clienteFotosGaleria" class="cliente-fotos-galeria">
                     <div class="cliente-fotos-vazio" id="clienteFotosVazio">Nenhuma foto adicional ainda.</div>
                 </div>
