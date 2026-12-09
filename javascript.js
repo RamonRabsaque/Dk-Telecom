@@ -2936,12 +2936,12 @@
     }
 
     function aplicarNovembroAzul() {
-        document.body.classList.add('novembro-azul');
+        document.body.classList.add('natal');
         const banner = document.getElementById('novembroAzulBanner');
         const fechado = localStorage.getItem('dk_azul_banner_fechado');
         if (banner && !fechado) {
             banner.classList.remove('hidden');
-            document.body.classList.add('has-azul-banner');
+        document.body.classList.add('has-natal-banner');
         } else if (banner) {
             banner.classList.add('hidden');
             document.body.classList.remove('has-azul-banner');
