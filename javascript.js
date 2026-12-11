@@ -18,6 +18,53 @@
     let modoParcial = false;
     let clientesBuique = []; // Cadastro de clientes só para Buíque
 
+    // ===== VERSAO LEVE: bibliotecas pesadas so quando usar (Excel/PDF) =====
+    const URL_XLSX = 'https://cdn.jsdelivr.net/npm/xlsx-js-style/dist/xlsx.bundle.js';
+    const URL_HTML2PDF = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+    const _libsCarregadas = {};
+    function carregarBiblioteca(url) {
+        if (_libsCarregadas[url]) return _libsCarregadas[url];
+        _libsCarregadas[url] = new Promise(function (resolve, reject) {
+            const s = document.createElement('script');
+            s.src = url; s.async = true;
+            s.onload = resolve; s.onerror = function () { reject(new Error('Falha ao carregar ' + url)); };
+            document.head.appendChild(s);
+        });
+        return _libsCarregadas[url];
+    }
+    async function carregarXLSX() { if (typeof XLSX === 'undefined') await carregarBiblioteca(URL_XLSX); }
+    async function carregarHtml2Pdf() { if (typeof html2pdf === 'undefined') await carregarBiblioteca(URL_HTML2PDF); }
+
+    // ===== VERSAO LEVE: tabela paginada (50 linhas) em vez de renderizar tudo =====
+    let paginaTabela = 1;
+    const ITENS_POR_PAGINA = 50;
+    function atualizarPaginacao(totalItens, totalPaginas) {
+        const box = document.getElementById('paginacao');
+        const info = document.getElementById('paginacaoInfo');
+        if (!box || !info) return;
+        if (totalPaginas <= 1) { box.style.display = 'none'; return; }
+        box.style.display = 'flex';
+        const ini = (paginaTabela - 1) * ITENS_POR_PAGINA + 1;
+        const fim = Math.min(totalItens, paginaTabela * ITENS_POR_PAGINA);
+        info.textContent = 'Mostrando ' + ini + '-' + fim + ' de ' + totalItens + '  •  Página ' + paginaTabela + '/' + totalPaginas;
+        const ant = document.getElementById('btnPagAnterior');
+        const prox = document.getElementById('btnPagProxima');
+        if (ant) ant.disabled = paginaTabela <= 1;
+        if (prox) prox.disabled = paginaTabela >= totalPaginas;
+    }
+
+    // ===== VERSAO LEVE: backup automatico no max. 1x por minuto + ao fechar =====
+    let _ultimoBackupAutomatico = 0;
+    let _dadosSujos = false;
+    function backupAutomaticoLimitado() {
+        const agora = Date.now();
+        if (agora - _ultimoBackupAutomatico < 60000) return;
+        _ultimoBackupAutomatico = agora;
+        _dadosSujos = false;
+        fazerBackupAutomatico();
+    }
+    window.addEventListener('beforeunload', function () { if (_dadosSujos) { try { fazerBackupAutomatico(); } catch (e) {} } });
+
     // ============================================================
     // CONFIGURAÇÃO SUPABASE (APENAS AUTENTICAÇÃO)
     // ============================================================
@@ -207,7 +254,8 @@
             const chaveRecibos = getChaveCidade(cidadeAtual, 'recibos');
             localStorage.setItem(chavePlanilha, JSON.stringify(dadosPlanilha));
             localStorage.setItem(chaveRecibos, JSON.stringify(recibos));
-            fazerBackupAutomatico();
+            _dadosSujos = true;
+            backupAutomaticoLimitado();
             localStorage.setItem('dk_cidade_atual', cidadeAtual);
         } catch (e) { }
     }
@@ -1252,6 +1300,7 @@
         fundoEl.textContent = 'R$ 100,00';
 
         if (dadosPlanilha.length === 0) {
+            atualizarPaginacao(0, 1);
             tbody.innerHTML =
                 '<tr><td colspan="12"><div class="empty-table-state">' +
                 '<div class="empty-icon">' +
@@ -1275,9 +1324,16 @@
             });
         }
 
+        const totalPaginas = Math.max(1, Math.ceil(dadosOrdenados.length / ITENS_POR_PAGINA));
+        if (paginaTabela > totalPaginas) paginaTabela = totalPaginas;
+        if (paginaTabela < 1) paginaTabela = 1;
+        const inicioPagina = (paginaTabela - 1) * ITENS_POR_PAGINA;
+        const dadosPagina = dadosOrdenados.slice(inicioPagina, inicioPagina + ITENS_POR_PAGINA);
+        atualizarPaginacao(dadosOrdenados.length, totalPaginas);
+
         let html = '';
-        let index = 0;
-        for (let item of dadosOrdenados) {
+        let index = inicioPagina;
+        for (let item of dadosPagina) {
             index++;
             let isRecibo = item.origem === 'recibo';
             let classeRecibo = isRecibo ? 'class="row-recibo"' : '';
@@ -1766,11 +1822,12 @@
     // ============================================================
     // EXPORTAR EXCEL
     // ============================================================
-    function exportarExcel() {
+    async function exportarExcel() {
         if (dadosPlanilha.length === 0) {
             alert('❌ Nenhum dado para exportar!');
             return;
         }
+        try { await carregarXLSX(); } catch (e) { alert('❌ Não consegui carregar a exportação de Excel. Verifique a internet e tente de novo.'); return; }
 
         const wb = XLSX.utils.book_new();
         const dados = [];
@@ -2099,7 +2156,7 @@
     // ============================================================
     // EXPORTAR PDF
     // ============================================================
-    function exportarPDF() {
+    async function exportarPDF() {
         if (dadosPlanilha.length === 0) {
             alert('❌ Nenhum dado para exportar!');
             return;
@@ -2111,9 +2168,9 @@
         container.innerHTML = gerarHTMLTabela(cidade);
         document.body.appendChild(container);
 
-        if (typeof html2pdf === 'undefined') {
-            alert('❌ Biblioteca html2pdf não carregada. Tente recarregar a página.');
+        try { await carregarHtml2Pdf(); } catch (e) {
             document.body.removeChild(container);
+            alert('❌ Não consegui carregar a exportação de PDF. Verifique a internet e tente de novo.');
             return;
         }
 
@@ -2121,7 +2178,7 @@
             margin: 0.2,
             filename: `caixa-${cidade ? cidade.id : 'diario'}-${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`,
             image: { type: 'jpeg', quality: 1 },
-            html2canvas: { scale: 3, useCORS: true },
+            html2canvas: { scale: 2, useCORS: true },
             jsPDF: { unit: 'cm', format: 'a4', orientation: 'landscape' }
         }).from(container).save().then(function () {
             document.body.removeChild(container);
@@ -2912,11 +2969,12 @@
         window.open(url, '_blank');
     }
 
-    function exportarClientesBuique() {
+    async function exportarClientesBuique() {
         if (clientesBuique.length === 0) {
             alert('❌ Nenhum cliente para exportar!');
             return;
         }
+        try { await carregarXLSX(); } catch (e) { alert('❌ Não consegui carregar a exportação de Excel. Verifique a internet e tente de novo.'); return; }
         const wb = XLSX.utils.book_new();
         const dados = [['Nome', 'Login', 'ID Contrato', 'Último Valor', 'Endereço', 'Latitude', 'Longitude', 'Obs. Local', 'Último Uso']];
         for (let c of clientesBuique) {
@@ -2935,18 +2993,7 @@
         alert('✅ Clientes exportados!');
     }
 
-    function aplicarNovembroAzul() {
-        document.body.classList.add('natal');
-        const banner = document.getElementById('novembroAzulBanner');
-        const fechado = localStorage.getItem('dk_azul_banner_fechado');
-        if (banner && !fechado) {
-            banner.classList.remove('hidden');
-        document.body.classList.add('has-natal-banner');
-        } else if (banner) {
-            banner.classList.add('hidden');
-            document.body.classList.remove('has-azul-banner');
-        }
-    }
+    function aplicarNovembroAzul() { /* removido na versao leve: sem banner/efeitos de Natal */ }
 
     function limparFormRecibo() {
         document.getElementById('reciboNome').value = '';
@@ -3620,12 +3667,13 @@
         tbody.innerHTML = html;
     }
 
-    function exportarAuditoria() {
+    async function exportarAuditoria() {
         if (auditoria.length === 0) {
             alert('❌ Nenhum registro de auditoria para exportar!');
             return;
         }
 
+        try { await carregarXLSX(); } catch (e) { alert('❌ Não consegui carregar a exportação de Excel. Verifique a internet e tente de novo.'); return; }
         const wb = XLSX.utils.book_new();
         const dados = [
             ['Data', 'Cidade', 'Usuário', 'Cliente', 'Valor', 'Tipo', 'Ação']
@@ -3869,7 +3917,24 @@
     // ============================================================
     // INICIALIZAÇÃO
     // ============================================================
+    function aplicarNatalLeve() {
+        // So em dezembro (mes 11). Fora de dezembro, sem classe e sem banner.
+        const agora = new Date();
+        if (agora.getMonth() !== 11) return;
+        document.body.classList.add('natal-leve');
+        const chave = 'dk_natal_leve_fechado_' + agora.getFullYear();
+        const banner = document.getElementById('natalLeveBanner');
+        if (banner && localStorage.getItem(chave) !== '1') banner.style.display = 'flex';
+        const btn = document.getElementById('btnFecharNatalLeve');
+        if (btn) btn.addEventListener('click', function () {
+            document.body.classList.add('natal-banner-fechado');
+            if (banner) banner.style.display = 'none';
+            try { localStorage.setItem(chave, '1'); } catch (e) {}
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', async function () {
+        aplicarNatalLeve();
         aplicarTema(theme);
         (function () { const d = new Date(); const dd = String(d.getDate()).padStart(2, '0'); const mm = String(d.getMonth() + 1).padStart(2, '0'); const yyyy = d.getFullYear(); document.getElementById('dataAtual').innerText = dd + '.' + mm + '.' + yyyy; })();
         document.getElementById('vencimento').value = new Date().toISOString().split('T')[0];
@@ -3944,6 +4009,10 @@
             if (busca) busca.value = '';
             abrirPanel(document.getElementById('panelClientes'));
         });
+        const btnPagAnt = document.getElementById('btnPagAnterior');
+        if (btnPagAnt) btnPagAnt.addEventListener('click', function () { if (paginaTabela > 1) { paginaTabela--; renderizarTabela(); } });
+        const btnPagProx = document.getElementById('btnPagProxima');
+        if (btnPagProx) btnPagProx.addEventListener('click', function () { paginaTabela++; renderizarTabela(); });
         document.getElementById('btnVisualizar').addEventListener('click', visualizarDados);
         document.getElementById('btnWord').addEventListener('click', exportarExcel);
         document.getElementById('btnExportarPDF').addEventListener('click', exportarPDF);

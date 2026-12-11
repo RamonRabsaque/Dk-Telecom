@@ -3,10 +3,6 @@
    ============================================================ */
 
 
-@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Montserrat:wght@400;500;600;700&display=swap');
-
-
-
 :root {
     --bg-primary: #f5f6f8;
     --bg-secondary: #ffffff;
@@ -41,7 +37,7 @@
     --card-cofre: #2a5a8c;
     --card-atual: #d01f1f;
 
-    --transition-speed: 0.3s;
+    --transition-speed: 0.15s;
 
     --font-family: 'Inter', sans-serif;
     --border-radius: 10px;
@@ -148,7 +144,7 @@ body {
     width: 92%;
     box-shadow: 0 20px 60px var(--shadow-hover);
     border: 1px solid var(--border-color);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .login-box .logo {
@@ -200,7 +196,7 @@ body {
     font-family: var(--font-family);
     background: var(--bg-primary);
     color: var(--text-primary);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .login-box .campo input:focus,
@@ -220,7 +216,7 @@ body {
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     font-family: var(--font-family);
     margin-top: 8px;
 }
@@ -388,7 +384,7 @@ body {
     border-radius: 3px;
     font-weight: 400;
     opacity: 0.6;
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .btn-sidebar.primary {
@@ -425,7 +421,7 @@ body {
     padding: 1px 8px;
     border-radius: 12px;
     color: var(--text-muted);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .btn-sidebar.toggle-theme {
@@ -514,7 +510,7 @@ body {
 
 .titulo img {
     max-height: 40px;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
 .titulo img:hover {
@@ -558,7 +554,7 @@ body {
     border: 1px solid var(--border-color);
     text-align: center;
     color: var(--text-secondary);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .info-box strong {
@@ -590,7 +586,7 @@ body {
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
     padding: 12px 16px;
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
     box-shadow: 0 1px 3px var(--shadow-color);
 }
 
@@ -666,7 +662,7 @@ table {
     overflow: hidden;
     box-shadow: 0 1px 4px var(--shadow-color);
     border: 1px solid var(--border-color);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 thead th {
@@ -743,7 +739,7 @@ tbody tr:last-child td {
     text-transform: uppercase;
     margin-left: 4px;
     opacity: 0.7;
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .tag-parcial {
@@ -794,7 +790,7 @@ tbody tr:last-child td {
     font-size: 14px;
     padding: 2px 6px;
     border-radius: 4px;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     opacity: 0.5;
 }
 
@@ -824,7 +820,7 @@ tbody tr:last-child td {
     z-index: 2000;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     color: var(--text-primary);
 }
 
@@ -901,7 +897,7 @@ tbody tr:last-child td {
     position: sticky;
     top: 0;
     z-index: 10;
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .panel-title .close-btn {
@@ -910,7 +906,7 @@ tbody tr:last-child td {
     font-size: 22px;
     cursor: pointer;
     color: var(--text-muted);
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -951,7 +947,7 @@ tbody tr:last-child td {
     color: var(--text-muted);
     cursor: pointer;
     border-radius: var(--border-radius-sm);
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     position: relative;
 }
 
@@ -998,7 +994,7 @@ tbody tr:last-child td {
     border-radius: var(--border-radius);
     padding: 10px 14px;
     text-align: center;
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .admin-stat-card:hover {
@@ -1060,7 +1056,7 @@ tbody tr:last-child td {
     background: var(--bg-secondary);
     cursor: pointer;
     font-size: 10px;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     color: var(--text-secondary);
     font-family: var(--font-family);
 }
@@ -1114,7 +1110,7 @@ tbody tr:last-child td {
     font-family: var(--font-family);
     background: var(--bg-primary);
     color: var(--text-primary);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .admin-form .campo input:focus,
@@ -1134,7 +1130,7 @@ tbody tr:last-child td {
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     font-family: var(--font-family);
 }
 
@@ -1229,7 +1225,7 @@ tbody tr:last-child td {
     border-radius: var(--border-radius);
     background: var(--bg-primary);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     font-family: var(--font-family);
     font-size: 13px;
     font-weight: 500;
@@ -1313,7 +1309,7 @@ tbody tr:last-child td {
     font-family: var(--font-family);
     background: var(--bg-primary);
     color: var(--text-primary);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .campo input:focus,
@@ -1333,7 +1329,7 @@ tbody tr:last-child td {
     border-radius: 50px;
     cursor: pointer;
     width: 100%;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     box-shadow: 0 4px 16px rgba(26, 58, 92, 0.2);
 }
 
@@ -1352,7 +1348,7 @@ tbody tr:last-child td {
     padding: 16px;
     margin-bottom: 14px;
     border: 1px solid var(--border-color);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .logo-recibo-slim {
@@ -1399,7 +1395,7 @@ tbody tr:last-child td {
     font-family: var(--font-family);
     background: transparent;
     outline: none;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     color: var(--text-primary);
 }
 
@@ -1413,7 +1409,7 @@ tbody tr:last-child td {
     border-radius: 8px;
     padding: 12px;
     margin-top: 4px;
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .pagamento-parcial-area .label-parcial {
@@ -1455,7 +1451,7 @@ tbody tr:last-child td {
     font-family: var(--font-family);
     background: var(--bg-primary);
     color: var(--text-primary);
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .parcial-row .campo-parcial input:focus,
@@ -1473,7 +1469,7 @@ tbody tr:last-child td {
     font-weight: 500;
     border-radius: 20px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     color: var(--text-muted);
     margin-top: 4px;
 }
@@ -1520,7 +1516,7 @@ tbody tr:last-child td {
     font-weight: 600;
     border-radius: 40px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     color: var(--text-secondary);
 }
 
@@ -1605,7 +1601,7 @@ tbody tr:last-child td {
     display: block;
     width: fit-content;
     margin: 0 auto 16px auto;
-    transition: all var(--transition-speed);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
 }
 
 .soma-total-recibos span {
@@ -1623,7 +1619,7 @@ tbody tr:last-child td {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
 .card-recibo:hover {
@@ -1658,7 +1654,7 @@ tbody tr:last-child td {
     font-size: 10px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     color: var(--text-secondary);
 }
 
@@ -1706,11 +1702,10 @@ tbody tr:last-child td {
     right: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(4px);
     z-index: 1500;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
 .overlay.show {
@@ -2064,7 +2059,7 @@ tbody tr:last-child td {
 }
 
 .header-title {
-    font-family: 'Berkshire Swash', Georgia, serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: clamp(24px, 2.2vw, 34px);
     color: #102f51;
     font-weight: 400;
@@ -2101,7 +2096,7 @@ tbody tr:last-child td {
 .empty-table-state .empty-text {
     font-size: 20px;
     font-weight: 500;
-    font-family: 'Berkshire Swash', Georgia, serif;
+    font-family: 'Inter', system-ui, sans-serif;
     letter-spacing: 1px;
 }
 
@@ -2141,7 +2136,7 @@ tbody tr:last-child td {
 }
 
 .header-title {
-    font-family: 'Berkshire Swash', Georgia, serif;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: clamp(18px, 2vw, 26px);
     font-weight: 500;
     color: #102f51;
@@ -2576,760 +2571,6 @@ tbody tr:last-child td {
     }
 }
 
-
-/* ============================================================
-   NATAL — VERMELHO FRIO + VERDE + BRANCO FRIO
-   ============================================================ */
-
-:root {
-    --natal-primary: #7a2e44;
-    --natal-light: #9a4a63;
-    --natal-soft: #f0e4e8;
-    --natal-dark: #4e1c2c;
-    --natal-accent: #c9a5b3;
-    --natal-green: #2d5a3d;
-    --natal-green-light: #3d7a52;
-    --natal-gold: #b8952e;
-    --natal-frost: #f4f7fa;
-    --natal-frost-2: #e6ecf2;
-    --natal-frost-3: #dce4ec;
-    --natal-tabela-bg: #fbeef1;
-    /* vermelho claro para a tabela */
-}
-
-body.natal {
-    --primary: #7a2e44;
-    --primary-light: #9a4a63;
-    --primary-dark: #4e1c2c;
-    --primary-hover: #4e1c2c;
-    --card-entrada: #2d5a3d;
-    --card-cofre: #7a2e44;
-
-    --bg-secondary: #f4f7fa;
-    --bg-table: #f4f7fa;
-    --bg-card: #f4f7fa;
-    --bg-header: #f4f7fa;
-    --border-color: #d4dde6;
-    --border-light: #e2e9f0;
-}
-
-/* ============================================================
-   BOTÕES / ELEMENTOS PRINCIPAIS
-   ============================================================ */
-body.natal .btn-sidebar.primary {
-    background: linear-gradient(135deg, #7a2e44, #9a4a63);
-    box-shadow: 0 2px 10px rgba(122, 46, 68, 0.35);
-}
-
-body.natal .btn-sidebar.primary:hover {
-    background: linear-gradient(135deg, #4e1c2c, #7a2e44);
-}
-
-/* Header da tabela — SEM gradiente, vermelho sólido */
-body.natal thead th {
-    background: #7a2e44;
-    border-bottom: 2px solid #4e1c2c;
-}
-
-body.natal .info-pill {
-    background: linear-gradient(135deg, #4e1c2c, #7a2e44);
-}
-
-body.natal .btn-add-principal,
-body.natal .btn-recibo.btn-salvar-recibo,
-body.natal .login-box .btn-login {
-    background: linear-gradient(135deg, #7a2e44, #9a4a63);
-    box-shadow: 0 4px 16px rgba(122, 46, 68, 0.25);
-}
-
-body.natal .btn-add-principal:hover,
-body.natal .btn-recibo.btn-salvar-recibo:hover,
-body.natal .login-box .btn-login:hover {
-    background: linear-gradient(135deg, #4e1c2c, #7a2e44);
-}
-
-/* ============================================================
-   BANNER DE NATAL
-   ============================================================ */
-.natal-banner {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 8px 40px 8px 16px;
-    background: linear-gradient(90deg, #f0e4e8, #e6ecf2, #f0e4e8);
-    color: #4e1c2c;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    border-bottom: 2px solid #7a2e44;
-    box-shadow: 0 2px 12px rgba(122, 46, 68, 0.15);
-}
-
-.natal-banner .natal-ribbon {
-    font-size: 18px;
-}
-
-.natal-banner.hidden {
-    display: none;
-}
-
-.natal-banner-close {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    color: #4e1c2c;
-    font-size: 16px;
-    cursor: pointer;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.natal-banner-close:hover {
-    background: rgba(122, 46, 68, 0.12);
-}
-
-body.natal.has-natal-banner .login-container,
-body.natal.has-natal-banner .app-layout {
-    padding-top: 40px;
-}
-
-/* ============================================================
-   EFEITOS E ENFEITES NO TOPO DA PÁGINA
-   ============================================================ */
-.natal-topo-fx {
-    position: fixed;
-    top: 40px;
-    /* abaixo do banner */
-    left: 0;
-    right: 0;
-    height: 90px;
-    pointer-events: none;
-    z-index: 500;
-    overflow: hidden;
-}
-
-/* Luzes piscando */
-.natal-topo-luz {
-    position: absolute;
-    top: 12px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    box-shadow: 0 0 10px 2px currentColor;
-    animation: natalLuzPisca 1.8s ease-in-out infinite;
-}
-
-.natal-topo-luz.l1 {
-    left: 8%;
-    color: #c9a5b3;
-    background: #c9a5b3;
-    animation-delay: 0s;
-}
-
-.natal-topo-luz.l2 {
-    left: 26%;
-    color: #2d5a3d;
-    background: #2d5a3d;
-    animation-delay: 0.3s;
-}
-
-.natal-topo-luz.l3 {
-    left: 50%;
-    color: #b8952e;
-    background: #b8952e;
-    animation-delay: 0.6s;
-}
-
-.natal-topo-luz.l4 {
-    left: 74%;
-    color: #7a2e44;
-    background: #7a2e44;
-    animation-delay: 0.9s;
-}
-
-.natal-topo-luz.l5 {
-    left: 92%;
-    color: #c9a5b3;
-    background: #c9a5b3;
-    animation-delay: 1.2s;
-}
-
-@keyframes natalLuzPisca {
-
-    0%,
-    100% {
-        opacity: 0.35;
-        transform: scale(0.9);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.15);
-    }
-}
-
-/* Flocos de neve caindo do topo */
-.natal-topo-floco {
-    position: absolute;
-    top: -20px;
-    font-size: 14px;
-    opacity: 0.7;
-    animation: natalTopoNeve 6s linear infinite;
-}
-
-.natal-topo-floco.f1 {
-    left: 12%;
-    animation-delay: 0s;
-    font-size: 12px;
-}
-
-.natal-topo-floco.f2 {
-    left: 32%;
-    animation-delay: 1s;
-    font-size: 16px;
-}
-
-.natal-topo-floco.f3 {
-    left: 55%;
-    animation-delay: 2s;
-    font-size: 10px;
-}
-
-.natal-topo-floco.f4 {
-    left: 72%;
-    animation-delay: 0.5s;
-    font-size: 14px;
-}
-
-.natal-topo-floco.f5 {
-    left: 88%;
-    animation-delay: 1.5s;
-    font-size: 12px;
-}
-
-@keyframes natalTopoNeve {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.8;
-    }
-
-    90% {
-        opacity: 0.6;
-    }
-
-    100% {
-        transform: translateY(110px) rotate(180deg);
-        opacity: 0;
-    }
-}
-
-/* Estrelinhas cintilando */
-.natal-topo-estrela {
-    position: absolute;
-    top: 6px;
-    font-size: 12px;
-    animation: natalEstrela 2.2s ease-in-out infinite;
-}
-
-.natal-topo-estrela.e1 {
-    left: 18%;
-    animation-delay: 0s;
-}
-
-.natal-topo-estrela.e2 {
-    left: 62%;
-    animation-delay: 0.7s;
-}
-
-.natal-topo-estrela.e3 {
-    left: 84%;
-    animation-delay: 1.4s;
-}
-
-@keyframes natalEstrela {
-
-    0%,
-    100% {
-        opacity: 0.2;
-        transform: scale(0.8) rotate(0deg);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.2) rotate(15deg);
-    }
-}
-
-/* ============================================================
-   TÍTULO "CAIXA DIÁRIO" COM ENFEITE
-   ============================================================ */
-body.natal .header-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #7a2e44;
-    font-weight: 600;
-    text-shadow: 0 1px 2px rgba(122, 46, 68, 0.15);
-}
-
-body.natal .header-title .natal-title-text {
-    color: #7a2e44;
-}
-
-body.natal .header-title .natal-title-deco {
-    font-size: 0.85em;
-    display: inline-block;
-    animation: natalDecoBounce 2.5s ease-in-out infinite;
-}
-
-body.natal .header-title .natal-title-deco:last-child {
-    animation-delay: 1.25s;
-}
-
-@keyframes natalDecoBounce {
-
-    0%,
-    100% {
-        transform: translateY(0) rotate(0deg);
-    }
-
-    50% {
-        transform: translateY(-4px) rotate(-6deg);
-    }
-}
-
-/* ============================================================
-   ÁREA DA TABELA — VERMELHO CLARO
-   ============================================================ */
-body.natal .table-wrapper {
-    position: relative;
-    background: #fbeef1;
-}
-
-/* Neve suave atrás da tabela */
-body.natal .table-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        radial-gradient(2px 2px at 20% 30%, #ffffff 50%, transparent 50%),
-        radial-gradient(2px 2px at 40% 70%, #ffffff 50%, transparent 50%),
-        radial-gradient(2px 2px at 60% 20%, #ffffff 50%, transparent 50%),
-        radial-gradient(2px 2px at 80% 60%, #ffffff 50%, transparent 50%),
-        radial-gradient(2px 2px at 15% 80%, #ffffff 50%, transparent 50%),
-        radial-gradient(2px 2px at 55% 50%, #ffffff 50%, transparent 50%),
-        radial-gradient(2px 2px at 85% 15%, #ffffff 50%, transparent 50%),
-        radial-gradient(2px 2px at 30% 90%, #ffffff 50%, transparent 50%);
-    background-size: 200px 200px;
-    opacity: 0.5;
-    animation: natalNeve 18s linear infinite;
-    z-index: 0;
-}
-
-@keyframes natalNeve {
-    from {
-        background-position: 0 0;
-    }
-
-    to {
-        background-position: 0 400px;
-    }
-}
-
-/* Tabela */
-body.natal table {
-    background: #ffffff;
-    border: 1px solid #e8c8d0;
-    box-shadow: 0 2px 12px rgba(122, 46, 68, 0.08);
-    position: relative;
-    z-index: 1;
-}
-
-body.natal tbody td {
-    background-color: #ffffff;
-    border-bottom: 1px solid #f0e4e8;
-}
-
-body.natal tbody tr {
-    animation: natalRowIn 0.35s ease both;
-}
-
-body.natal tbody tr:nth-child(1) {
-    animation-delay: 0.02s;
-}
-
-body.natal tbody tr:nth-child(2) {
-    animation-delay: 0.04s;
-}
-
-body.natal tbody tr:nth-child(3) {
-    animation-delay: 0.06s;
-}
-
-body.natal tbody tr:nth-child(4) {
-    animation-delay: 0.08s;
-}
-
-body.natal tbody tr:nth-child(5) {
-    animation-delay: 0.10s;
-}
-
-body.natal tbody tr:nth-child(6) {
-    animation-delay: 0.12s;
-}
-
-body.natal tbody tr:nth-child(7) {
-    animation-delay: 0.14s;
-}
-
-body.natal tbody tr:nth-child(8) {
-    animation-delay: 0.16s;
-}
-
-@keyframes natalRowIn {
-    from {
-        opacity: 0;
-        transform: translateX(-6px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-body.natal tbody tr:hover td {
-    background-color: #fbeef1 !important;
-}
-
-/* Cards de resumo com brilho */
-body.natal .card-resumo {
-    background: #ffffff;
-    border: 1px solid #e8c8d0;
-    position: relative;
-    overflow: hidden;
-}
-
-body.natal .card-resumo::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(120deg,
-            transparent 30%,
-            rgba(45, 90, 61, 0.06) 50%,
-            transparent 70%);
-    animation: natalCardShine 6s ease-in-out infinite;
-    pointer-events: none;
-}
-
-@keyframes natalCardShine {
-
-    0%,
-    100% {
-        transform: translateX(-30%) rotate(0deg);
-    }
-
-    50% {
-        transform: translateX(30%) rotate(0deg);
-    }
-}
-
-body.natal .card-resumo:hover {
-    border-color: #7a2e44;
-    box-shadow: 0 4px 16px rgba(122, 46, 68, 0.15);
-}
-
-/* ============================================================
-   LOGIN — BRANCO FRIO
-   ============================================================ */
-body.natal .login-container {
-    background: linear-gradient(160deg, #f4f7fa 0%, #e6ecf2 35%, #dce4ec 70%, #c9d3dd 100%);
-    overflow: hidden;
-}
-
-body.natal .login-box {
-    position: relative;
-    z-index: 2;
-    border: 1px solid rgba(122, 46, 68, 0.2);
-    box-shadow: 0 20px 60px rgba(122, 46, 68, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
-    background: rgba(244, 247, 250, 0.94);
-    backdrop-filter: blur(8px);
-}
-
-body.natal .login-box h2 {
-    color: #4e1c2c;
-}
-
-body.natal .login-box .campo input:focus,
-body.natal .login-box .campo select:focus {
-    border-color: #7a2e44;
-    box-shadow: 0 0 0 4px rgba(122, 46, 68, 0.15);
-}
-
-.login-natal-badge {
-    display: none;
-    text-align: center;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: #4e1c2c;
-    background: linear-gradient(90deg, #f0e4e8, #e6ecf2, #f0e4e8);
-    border: 1px solid #7a2e44;
-    border-radius: 999px;
-    padding: 6px 14px;
-    margin: 0 auto 14px auto;
-    width: fit-content;
-    animation: natalPulse 2.5s ease-in-out infinite;
-}
-
-body.natal .login-natal-badge {
-    display: block;
-}
-
-@keyframes natalPulse {
-
-    0%,
-    100% {
-        box-shadow: 0 0 0 0 rgba(122, 46, 68, 0.25);
-        transform: scale(1);
-    }
-
-    50% {
-        box-shadow: 0 0 16px 2px rgba(122, 46, 68, 0.35);
-        transform: scale(1.03);
-    }
-}
-
-.login-natal-fx {
-    display: none;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-body.natal .login-natal-fx {
-    display: block;
-}
-
-.natal-float {
-    position: absolute;
-    font-size: 22px;
-    opacity: 0.5;
-    animation: natalFloatUp 14s linear infinite;
-    filter: drop-shadow(0 2px 4px rgba(122, 46, 68, 0.15));
-}
-
-.natal-float.r1 {
-    left: 8%;
-    animation-duration: 16s;
-    animation-delay: 0s;
-    font-size: 26px;
-}
-
-.natal-float.r2 {
-    left: 22%;
-    animation-duration: 12s;
-    animation-delay: 2s;
-    font-size: 18px;
-}
-
-.natal-float.r3 {
-    left: 40%;
-    animation-duration: 18s;
-    animation-delay: 4s;
-    font-size: 24px;
-}
-
-.natal-float.r4 {
-    left: 55%;
-    animation-duration: 13s;
-    animation-delay: 1s;
-    font-size: 20px;
-}
-
-.natal-float.r5 {
-    left: 72%;
-    animation-duration: 15s;
-    animation-delay: 3s;
-    font-size: 28px;
-}
-
-.natal-float.r6 {
-    left: 88%;
-    animation-duration: 11s;
-    animation-delay: 5s;
-    font-size: 18px;
-}
-
-@keyframes natalFloatUp {
-    0% {
-        transform: translateY(110vh) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.55;
-    }
-
-    90% {
-        opacity: 0.45;
-    }
-
-    100% {
-        transform: translateY(-10vh) rotate(25deg);
-        opacity: 0;
-    }
-}
-
-.natal-floco {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    background: radial-gradient(circle at 30% 30%, #ffffff, #dce4ec);
-    border-radius: 50%;
-    opacity: 0.7;
-    animation: natalFloco 12s linear infinite;
-    box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
-}
-
-.natal-floco.p1 {
-    left: 12%;
-    animation-duration: 14s;
-    animation-delay: 0s;
-}
-
-.natal-floco.p2 {
-    left: 28%;
-    animation-duration: 11s;
-    animation-delay: 1.5s;
-    width: 8px;
-    height: 8px;
-}
-
-.natal-floco.p3 {
-    left: 45%;
-    animation-duration: 16s;
-    animation-delay: 3s;
-}
-
-.natal-floco.p4 {
-    left: 60%;
-    animation-duration: 13s;
-    animation-delay: 0.8s;
-    width: 14px;
-    height: 14px;
-}
-
-.natal-floco.p5 {
-    left: 75%;
-    animation-duration: 15s;
-    animation-delay: 2.2s;
-}
-
-.natal-floco.p6 {
-    left: 5%;
-    animation-duration: 17s;
-    animation-delay: 4s;
-    width: 7px;
-    height: 7px;
-}
-
-.natal-floco.p7 {
-    left: 92%;
-    animation-duration: 12s;
-    animation-delay: 1s;
-}
-
-.natal-floco.p8 {
-    left: 50%;
-    animation-duration: 18s;
-    animation-delay: 5s;
-    width: 10px;
-    height: 10px;
-}
-
-@keyframes natalFloco {
-    0% {
-        transform: translateY(105vh) rotate(0deg) translateX(0);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 0.75;
-    }
-
-    50% {
-        transform: translateY(50vh) rotate(180deg) translateX(20px);
-    }
-
-    85% {
-        opacity: 0.55;
-    }
-
-    100% {
-        transform: translateY(-10vh) rotate(360deg) translateX(-15px);
-        opacity: 0;
-    }
-}
-
-/* ============================================================
-   CAMPOS / RECIBO / HISTÓRICO — branco frio
-   ============================================================ */
-body.natal .recibo-form-card,
-body.natal .card-recibo,
-body.natal .backup-btn,
-body.natal .admin-stat-card,
-body.natal .cliente-localizacao-box,
-body.natal .cliente-fotos-box,
-body.natal .pagamento-parcial-area {
-    background: #f4f7fa;
-    border-color: #d4dde6;
-}
-
-body.natal .campo input,
-body.natal .campo select,
-body.natal .admin-form .campo input,
-body.natal .admin-form .campo select,
-body.natal .parcial-row .campo-parcial input,
-body.natal .input-busca-cliente {
-    background: #f4f7fa;
-    border-color: #d4dde6;
-}
-
-body.natal .campo input:focus,
-body.natal .campo select:focus,
-body.natal .admin-form .campo input:focus,
-body.natal .admin-form .campo select:focus,
-body.natal .parcial-row .campo-parcial input:focus,
-body.natal .input-busca-cliente:focus {
-    border-color: #7a2e44;
-    box-shadow: 0 0 0 3px rgba(122, 46, 68, 0.12);
-}
-
 /* Campo Nome maior no recibo */
 .linha-nome-cliente {
     flex-wrap: nowrap !important;
@@ -3518,9 +2759,9 @@ body.natal .input-busca-cliente:focus {
     font-size: 11px;
     font-weight: 600;
     border-radius: 20px;
-    background: var(--natal-soft, #f0e4e8);
-    color: var(--natal-dark, #4e1c2c);
-    border: 1px solid var(--natal-accent, #c9a5b3);
+    background: #f0e4e8;
+    color: #4e1c2c;
+    border: 1px solid #c9a5b3;
     cursor: pointer;
     text-align: center;
 }
@@ -3560,14 +2801,6 @@ body.natal .input-busca-cliente:focus {
     font-size: 13px;
     margin: 0 0 12px 0;
     color: var(--text-primary);
-}
-
-body.natal .card-cliente-buique:hover {
-    border-color: #7a2e44;
-}
-
-body.natal .autocomplete-item:hover {
-    background: #fbeef1;
 }
 
 /* Galeria de fotos da casa */
@@ -3658,3 +2891,68 @@ body.natal .autocomplete-item:hover {
     padding: 6px 12px;
     font-size: 11px;
 }
+/* Leve: paginacao da tabela (50 linhas por pagina) */
+.paginacao{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 24px 16px 24px;flex-shrink:0;}
+
+/* ===== NATAL LEVE: so cores, sem animacao, sem blur, sem flocos ===== */
+/* Ativo so em dezembro (o JS coloca a classe). Em janeiro volta o azul. */
+body.natal-leve {
+    --primary: #a6192e;
+    --primary-light: #c1273f;
+    --primary-dark: #7a1622;
+    --primary-hover: #7a1622;
+    --success: #1e7a3a;
+    --card-entrada: #1e7a3a;
+    --info: #1e7a3a;
+    /* pagina avermelhada */
+    --bg-primary: #fbeef1;
+    --bg-secondary: #fff7f8;
+    --bg-sidebar: #e6f2e8;
+    --bg-header: #fff7f8;
+    --bg-table: #ffffff;
+    --bg-card: #ffffff;
+    --border-color: #e8c8ce;
+}
+body.natal-leve .header-title {
+    font-family: 'Berkshire Swash', Georgia, serif;
+    color: #a6192e;
+    font-size: clamp(24px, 2.6vw, 34px);
+    letter-spacing: 1px;
+}
+/* login: mesmo titulo decorativo + pagina avermelhada */
+body.natal-leve .login-box h2 {
+    font-family: 'Berkshire Swash', Georgia, serif;
+    color: #a6192e;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+body.natal-leve .login-box .subtitle { color: #1e7a3a; font-weight: 600; }
+body.natal-leve .info-pill { background: #1e7a3a; }
+body.natal-leve .card-resumo { border-color: #e8c8ce; }
+[data-theme="dark"] body.natal-leve {
+    --bg-primary: #2b1218;
+    --bg-secondary: #33161d;
+    --bg-sidebar: #12291a;
+    --bg-header: #33161d;
+    --border-color: #5a2a33;
+}
+[data-theme="dark"] body.natal-leve .header-title { color: #f2b8c0; }
+[data-theme="dark"] body.natal-leve .login-box h2 { color: #f2b8c0; }
+[data-theme="dark"] body.natal-leve .info-pill { background: #14663a; }
+/* faixa do topo: fixa, visivel tambem na tela de login */
+.natal-leve-banner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10000;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: #a6192e; color: #fff; font-size: 13px; font-weight: 600;
+    padding: 8px 16px; text-align: center; flex-shrink: 0;
+    border-bottom: 4px solid #1e7a3a;
+}
+body.natal-leve .login-container { top: 33px; }
+.natal-leve-banner-close {
+    background: none; border: none; color: #fff; font-size: 14px;
+    cursor: pointer; padding: 2px 8px; margin-left: auto;
+}
+
+body.natal-leve.natal-banner-fechado .login-container { top: 0; }
+body.natal-leve.natal-banner-fechado .app-layout { height: 100vh; }
